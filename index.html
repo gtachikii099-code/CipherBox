@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherBox</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg one"></div>
+  <div class="bg two"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1 id="pageTitle">CipherBox</h1>
+        <p id="pageSub">Secure Everything. Simply.</p>
+      </div>
+      <button id="themeBtn" class="icon-btn">🌙</button>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="hero-card glass">
+          <div class="logo">🔐</div>
+          <h2>CipherBox</h2>
+          <p>Secure Password & Security Toolkit</p>
+          <span>Developer: Ricadi</span>
+        </div>
+
+        <div class="score-card glass">
+          <div>
+            <p>Security Score</p>
+            <h2 id="scoreText">98%</h2>
+          </div>
+          <div class="circle-score"><span>98</span></div>
+        </div>
+
+        <div class="quick-grid">
+          <button data-open="generate">🔑 Generate</button>
+          <button data-open="security">🛡 Security</button>
+          <button data-open="history">📜 History</button>
+          <button data-open="settings">⚙️ Settings</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat glass"><h3 id="totalCount">0</h3><p>Total</p></div>
+          <div class="stat glass"><h3 id="favCount">0</h3><p>Favorites</p></div>
+          <div class="stat glass"><h3 id="historyCount">0</h3><p>History</p></div>
+        </div>
+
+        <div class="glass card">
+          <h3>Recent Activity</h3>
+          <ul id="recentList" class="list"></ul>
+        </div>
+      </section>
+
+      <section id="generate" class="screen">
+        <div class="glass card">
+          <h2>Password Generator</h2>
+          <input id="passwordOutput" readonly placeholder="Generated password" />
+          <div class="btn-row">
+            <button id="genPassword" class="primary">Generate</button>
+            <button id="copyPassword">Copy</button>
+            <button id="favPassword">⭐</button>
+          </div>
+
+          <label>Length: <span id="lengthValue">14</span></label>
+          <input id="lengthRange" type="range" min="6" max="40" value="14" />
+
+          <div class="checks">
+            <label><input id="upper" type="checkbox" checked /> Uppercase</label>
+            <label><input id="lower" type="checkbox" checked /> Lowercase</label>
+            <label><input id="nums" type="checkbox" checked /> Numbers</label>
+            <label><input id="syms" type="checkbox" checked /> Symbols</label>
+          </div>
+
+          <div class="strength"><div id="strengthBar"></div></div>
+          <p id="strengthText">Strength: -</p>
+        </div>
+
+        <div class="tool-grid">
+          <div class="glass card">
+            <h3>PIN Generator</h3>
+            <input id="pinOutput" readonly placeholder="PIN" />
+            <div class="btn-row"><button data-pin="4">PIN 4</button><button data-pin="6">PIN 6</button><button data-pin="8">PIN 8</button></div>
+          </div>
+
+          <div class="glass card">
+            <h3>Passphrase</h3>
+            <input id="phraseOutput" readonly placeholder="Passphrase" />
+            <button id="genPhrase" class="primary full">Generate Passphrase</button>
+          </div>
+
+          <div class="glass card">
+            <h3>API Key</h3>
+            <input id="apiOutput" readonly placeholder="API key" />
+            <button id="genApi" class="primary full">Generate API Key</button>
+          </div>
+
+          <div class="glass card">
+            <h3>UUID</h3>
+            <input id="uuidOutput" readonly placeholder="UUID" />
+            <button id="genUuid" class="primary full">Generate UUID</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="screen">
+        <div class="glass card">
+          <h2>Password Analyzer</h2>
+          <input id="analyzeInput" placeholder="Enter password to analyze" />
+          <button id="analyzeBtn" class="primary full">Analyze</button>
+          <div id="analyzeResult" class="result-box">Result will show here.</div>
+        </div>
+
+        <div class="glass card">
+          <h2>SHA-256 Hash</h2>
+          <textarea id="hashInput" placeholder="Enter text"></textarea>
+          <button id="hashBtn" class="primary full">Generate SHA-256</button>
+          <div id="hashOutput" class="result-box"></div>
+        </div>
+
+        <div class="glass card">
+          <h2>Base64</h2>
+          <textarea id="baseInput" placeholder="Enter text"></textarea>
+          <div class="btn-row"><button id="encodeBtn">Encode</button><button id="decodeBtn">Decode</button></div>
+          <div id="baseOutput" class="result-box"></div>
+        </div>
+
+        <div class="glass card">
+          <h2>QR Code</h2>
+          <input id="qrInput" placeholder="Text or URL" />
+          <button id="qrBtn" class="primary full">Generate QR</button>
+          <div id="qrOutput"></div>
+        </div>
+      </section>
+
+      <section id="smart" class="screen">
+        <div class="glass card">
+          <h2>Username Generator</h2>
+          <input id="usernameOutput" readonly placeholder="Username" />
+          <button id="genUsername" class="primary full">Generate Username</button>
+        </div>
+
+        <div class="glass card">
+          <h2>Email Generator</h2>
+          <input id="emailOutput" readonly placeholder="Email" />
+          <button id="genEmail" class="primary full">Generate Email</button>
+        </div>
+
+        <div class="glass card">
+          <h2>Gamer Name</h2>
+          <input id="gamerOutput" readonly placeholder="Gamer name" />
+          <button id="genGamer" class="primary full">Generate Gamer Name</button>
+        </div>
+
+        <div class="glass card">
+          <h2>Company Name</h2>
+          <input id="companyOutput" readonly placeholder="Company name" />
+          <button id="genCompany" class="primary full">Generate Company Name</button>
+        </div>
+      </section>
+
+      <section id="history" class="screen">
+        <div class="glass card">
+          <h2>History</h2>
+          <input id="searchHistory" placeholder="Search history" />
+          <ul id="historyList" class="list"></ul>
+          <button id="clearHistory" class="danger full">Clear History</button>
+        </div>
+      </section>
+
+      <section id="favorites" class="screen">
+        <div class="glass card">
+          <h2>Favorites</h2>
+          <ul id="favoriteList" class="list"></ul>
+        </div>
+      </section>
+
+      <section id="settings" class="screen">
+        <div class="glass card">
+          <h2>Settings</h2>
+          <button id="exportBtn" class="primary full">Export Backup</button>
+          <label class="import-label">Import Backup <input id="importFile" type="file" accept="application/json" /></label>
+          <button id="resetBtn" class="danger full">Reset App</button>
+        </div>
+
+        <div class="glass card about-card">
+          <h2>About CipherBox</h2>
+          <p><strong>Version:</strong> 6.0.0</p>
+          <p><strong>Developer:</strong> Ricadi</p>
+          <p><strong>Slogan:</strong> Secure Everything. Simply.</p>
+          <p><strong>Privacy:</strong> Your generated data stays locally on this device unless you export it.</p>
+          <p>© 2026 Ricadi. All Rights Reserved.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+      <button class="tab active" data-page="home">🏠<span>Home</span></button>
+      <button class="tab" data-page="generate">🔐<span>Generate</span></button>
+      <button class="tab" data-page="security">🛡<span>Security</span></button>
+      <button class="tab" data-page="smart">🤖<span>Smart</span></button>
+      <button class="tab" data-page="history">📜<span>History</span></button>
+      <button class="tab" data-page="settings">⚙️<span>Settings</span></button>
+    </nav>
+  </div>
+
+  <button id="fab" class="fab">+</button>
+
+  <div id="actionSheet" class="sheet">
+    <div class="sheet-box glass">
+      <h3>Quick Create</h3>
+      <button data-quick="password">🔑 Password</button>
+      <button data-quick="uuid">🆔 UUID</button>
+      <button data-quick="qr">📱 QR</button>
+      <button data-quick="history">📜 History</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal">
+    <div class="modal-box glass">
+      <h2 id="modalTitle">Delete?</h2>
+      <p id="modalText">This action cannot be undone.</p>
+      <div class="btn-row">
+        <button id="modalCancel">Cancel</button>
+        <button id="modalConfirm" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Done</div>
+  <script src="app.js"></script>
+</body>
+</html>

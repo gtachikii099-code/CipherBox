@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CipherBox</string>
+    <string name="title_activity_main">CipherBox</string>
+    <string name="package_name">com.ricadi.cipherbox</string>
+    <string name="custom_url_scheme">com.ricadi.cipherbox</string>
+</resources>
